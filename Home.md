@@ -1,26 +1,52 @@
 Welcome to the api-cpa wiki!
 
 [Note d'architecture générale]
-## Architecture générale
-Big picture
+Spécifications de l’interface CPA
 
-## Architecture technique
-### Côté réutilisateur
+Architecture générale
 
-La sécurisation des informations est assuré par le dispositif d'authentification et d'identification FranceConnect.
-Ce dispositif imposera au réutilisateur de notre service d'en implémenter le protocole basé sur l'openID.
-Des exemple d'implementation d'openid appliquer a franceconnect sont deja disponnible a l'adresse suivante:
-https://doc.integ01.dev-franceconnect.fr/code-fs
-Les échanges de données seront chiffrer en SSL ou TLS via le protocole HTTPS.
-Une documentation complète du service et des exemples d'implémentation seront fournis par le biais d'un dépôt github et d'une page d'une page static.
+Nous souhaitons mettre en place une interface simple et sécurisée; permettant de relier les acteurs invités à contribuer à la construction du CPA :
+les fournisseurs de données telles que la CDC, l’Union Retraite, ou Pôle Emploi ;
+les services, imaginés lors de l’événement « Hackathon CPA » à l’école 42
+Dans le document ci-dessous, nous décrivons l’architecture du système que nous souhaitons mettre en place.
 
-### Côté producteur
 
-Cotés 
 
---> comment s'interfacer avec CdC ? Quels sont les travaux à anticiper pour un SI qui contient un SGBDR avec les données confidentielles et un site web qui permet de les consulter ? Format normé des données ou come as you are ?
-France Connect ? ou cercle de confiance avec tunnel serveur à serveur ?
 
-## Architecture juridique
-CNIL
-responsabilité, CGU partenaires
+
+
+Architecture technique
+
+Côté ré-utilisateur (les services)
+
+Les ré-utilisateurs ont un besoin de donnée pour fournir aux citoyens les services fixés par la loi CPA. 
+La sécurisation des informations personnelles est assurée par le dispositif d’authentification et d'identification FranceConnect. Ce dispositif impose aux ré-utilisateurs d'en implémenter le protocole basé sur OpenID. 
+Des exemples d'implémentation d'OpenID appliqués à FranceConnect sont déjà disponibles à l'adresse suivante : https://doc.integ01.dev-franceconnect.fr/code-fs 
+
+Les échanges de données sont chiffrés avec le protocole de sécurisation SSL/TLS.
+Une documentation complète de l’interface sera fournie aux ré-utilisateurs et des exemples d’implémentation dans différents langages seront proposés sur notre portail Internet.
+Notre équipe se tiendra à disposition continuellement durant leur phase de développement.
+
+
+
+
+Côté fournisseur
+
+Afin de mettre en place notre interface, nous avons besoin de nous accorder avec la CdC sur une méthode d’accès à ses données. 
+
+C’est très simple. L’architecture est la suivante :
+mur FC
+tunnel de confiance CPA-CdC
+un mécanisme de requête de la base de données CPF
+2/
+
+3/ Plusieurs scénarios possibles selon les architectures
+Vous disposez d’un frontal web permettant de requêter la base, nous nous adaptions à votre format
+Vous ne disposez pas d’un frontal web devant votre BDD, nous pouvons vous aider : nous sommes disposés à mettre en place avec vous la solution la plus adaptée.
+
+Pas de stockage de données personnelles à notre niveau, dès lors que votre frontal peut répondre en moins de 3 secondes.
+
+
+Architecture juridique
+
+CNIL responsabilité, CGU partenaires
